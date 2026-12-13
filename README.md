@@ -1,29 +1,29 @@
 # 정성헌
 
-금융·유통 고객사의 BI 보고서를 2년 5개월 동안 개발하고 운영했습니다. 보고서 숫자가 맞지 않을 때는 SQL로 원본을 조회해 어디서 값이 달라졌는지 따라갔습니다. 최근에는 AWS에 센서 데이터를 쌓고 SQL로 로봇별 하루 통계를 내는 파이프라인을 만들었습니다.
+BI 엔지니어로 금융·유통 고객사(한국투자증권·신세계백화점·이마트24)의 보고서를 2년 5개월 동안 개발하고 운영했습니다. 숫자가 맞지 않는다는 문의가 오면 SQL로 원천을 대조해 어디서 값이 달라졌는지 찾았습니다. 지금은 같은 방식을 AI 업무 자동화에 씁니다. 모델에는 분류와 제안만 맡기고, 숫자와 판정은 SQL과 규칙으로 다시 검사하고, 확인되지 않은 값은 확정하지 않습니다.
 
-[포트폴리오](https://jungseongheon.org/) · [이력서 PDF](https://jungseongheon.org/documents/jung-seongheon-data-engineer-v2.pdf) · [기술 블로그](https://velog.io/@mason_dev/posts)
+[포트폴리오](https://jungseongheon.org/) · [기술 블로그](https://velog.io/@mason_dev/posts) · [이메일](mailto:masondev1024@gmail.com)
 
 ## 대표 프로젝트
 
-### [ASK Seoul](https://github.com/masondev1024/seoul-weather-platform)
+### [Agentic Marketing Data Pipeline](https://github.com/masondev1024/agentic-marketing-data-pipeline) · 계약·주문 데이터에 한국어로 묻는 API
 
-기업 연계 팀 프로젝트에서 기상청 예보와 서울 교통 돌발 정보 수집을 맡았습니다. 두 자료를 같은 시간대와 지역으로 조회할 수 있도록 한국 시간과 행정동을 기준으로 정리했습니다. 프로젝트가 끝난 뒤에는 예보가 빠지면 다음 수집 때 다시 받도록 수집기를 고쳤습니다. 수정 후 첫 예약 실행에서 빠졌던 예보 두 회분이 들어왔고, 각각 서울 80개 격자의 자료가 있는지 원본을 대조했습니다. [예보 복구 기록](https://jungseongheon.org/portfolio/#ask-seoul-recovery)
+계약한 판매자 중 실제 주문이 잡힌 곳을 한국어로 물으면 SQL 집계와 근거를 함께 답합니다. 모델은 질문 유형만 분류하고, 숫자는 허용한 읽기 전용 SQL로만 계산합니다. 계약 842건 중 주문 쪽 명단과 연결되지 않는 462건은 0건이 아니라 '확인 불가'로 분리해, 실적이 낮게 보고되는 오류를 막았습니다. API의 답은 별도 SQL 집계와 일치했습니다.
 
-### [Robot Data Platform](https://github.com/masondev1024/robot-data-pipeline)
+### [흠집 도감](https://heomjip.jungseongheon.org) · 입주·퇴실 사진을 비교해 확인서로 남기는 서비스
 
-가상의 로봇 센서 데이터를 보내는 프로그램을 Docker 이미지로 만들어 EKS에 배포하고, AWS 환경은 Terraform으로 구성했습니다. Kinesis에는 로봇 ID를 기준으로 나눠 보내지만, S3에는 시간대별로 묶어 저장합니다. 로봇마다 작은 파일이 쌓이는 걸 줄이기 위해서입니다.
+퇴실 때 수리비를 청구받은 세입자가 입주 사진과 대조하도록 돕습니다. 일반 모델은 겹치지 않는 두 사진에도 파손이 생겼다고 답해서, 모델에는 두 사진 조각이 비교 가능한지만 묻고 그 답을 앱 규칙으로 다시 검사합니다. 30쌍 시험에서 모델의 첫 답 30개 중 23개를 규칙이 막았고, 차단 기준을 실제 사진으로 다시 맞추는 것이 다음 과제입니다. 2026 AI 플랫폼 구축 경진대회 본선 2차 발표평가(7팀)에 진출했습니다.
 
-8월 24일에는 Kinesis가 센서 기록 41,000건을 받았고 Firehose가 S3에 Parquet 파일을 쓰는지 확인했습니다. 다음 날에는 별도 데이터 2,965행으로 Athena에서 일별 집계 SQL을 직접 실행했습니다. 로봇 10대의 하루 통계가 한 줄씩 나왔습니다. [AWS 수집 기록](https://github.com/masondev1024/robot-data-pipeline/blob/cf49fe4284e9f7a035c063fb973c5cfe68772554/docs/public/RELIABILITY.md?plain=1#L50-L64) · [배치 실행 결과](https://jungseongheon.org/portfolio/evidence/robot-batch-20260825.json)
+### [청년 법률 상담 AI](https://github.com/masondev1024/youth_law_team_project) · 법령 RAG와 평가
 
-### [Agentic Marketing Data Pipeline](https://github.com/masondev1024/agentic-marketing-data-pipeline)
+팀 프로젝트에서 금융 질문 분류와 법령 검색(BM25와 임베딩 결합)을 맡았습니다. 검색은 개발용 120문항에서 hit@3 0.975, MRR@3 0.840을 기록했습니다. 답변 지침을 바꿨을 때 근거 충실도는 0.783에서 0.903으로 올랐지만, 필요한 조항이 빠지는 사례가 있어 그 지침은 채택하지 않았습니다.
 
-주문·계약 데이터를 SQL로 조회해 마케팅 질문에 답하는 API를 EC2에 올렸습니다. 모델에 요청을 보낸 직후 워커가 멈추면 같은 요청에 비용이 두 번 들 수 있어, 호출 상태를 따로 기록합니다. 워커를 중간에 끄고 같은 요청을 다시 넣어 봐도 추가 호출은 예약되지 않았습니다. [모델 호출 기록](https://jungseongheon.org/portfolio/#agentic-marketing)
+### [ASK Seoul](https://github.com/masondev1024/seoul-weather-platform) · 서울 기상·교통 데이터 파이프라인
 
-### [GitOps 배포·복구](https://github.com/masondev1024/aws-data-platform-gitops)
-
-팀 프로젝트가 끝난 뒤 응모 서비스의 새 버전을 EKS에 올리다가 배포가 멈춘 적이 있습니다. 기존 버전과 새 버전을 함께 띄울 만큼 CPU가 남지 않은 게 원인이었습니다. 할당량을 6코어에서 8코어로 늘리고 수동으로 다시 동기화한 뒤 응모 10건이 모두 접수됐습니다. 이후에는 두 버전의 CPU 제한값 합계가 할당량을 넘는지 배포 전에 검사합니다. [EKS 배포 복구 기록](https://jungseongheon.org/portfolio/#gitops)
+기업 연계 팀 프로젝트에서 기상청 예보와 TOPIS 교통 정보의 수집과 게시 전 검사를 맡았습니다. 예보 적재가 Trino 쿼리 크기 제한으로 20번 실패해 삭제와 추가를 한 번의 커밋으로 묶었고, 5분마다 돌던 변환을 수집과 분리해 dbt 실행을 하루 288회에서 24회로 줄였습니다.
 
 ---
 
-[청년 법률 상담 AI](https://jungseongheon.org/portfolio/#youth-law) · [이어짐 삭제·복구 기록](https://github.com/masondev1024/ieojim/blob/main/docs/engineering/deletion-safe-restore.md) · [추가 프로젝트](https://jungseongheon.org/portfolio/#other-projects) · [이메일](mailto:masondev1024@gmail.com)
+AWS 인프라 실습: [Robot Data Platform](https://github.com/masondev1024/robot-data-pipeline) · [GitOps 배포·복구](https://github.com/masondev1024/aws-data-platform-gitops) · [D2C 이벤트 플랫폼](https://github.com/masondev1024/d2c-event-data-platform) (Terraform, EKS, Kinesis, Kafka)
+
+그 밖의 프로젝트: [이어짐](https://github.com/masondev1024/ieojim) · [FinGate](https://github.com/masondev1024/fingate) · [전체 목록](https://jungseongheon.org/portfolio/#other-projects)
